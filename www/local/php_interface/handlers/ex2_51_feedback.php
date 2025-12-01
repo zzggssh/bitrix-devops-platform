@@ -1,7 +1,6 @@
 <?php
 use Bitrix\Main\EventManager;
 
-// Register handler
 EventManager::getInstance()->addEventHandler('main', 'OnBeforeEventAdd', function (&$event, &$lid, &$arFields, &$messageId, &$files, &$languageId) {
     if ($event !== 'FEEDBACK_FORM') {
         return true;
@@ -36,3 +35,8 @@ EventManager::getInstance()->addEventHandler('main', 'OnBeforeEventAdd', functio
 
     return true;
 });
+
+
+
+
+

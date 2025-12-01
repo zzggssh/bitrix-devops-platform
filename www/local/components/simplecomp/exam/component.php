@@ -2,6 +2,8 @@
 if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 
 use Bitrix\Main\Loader;
+use Bitrix\Main\Application;
+use Bitrix\Main\Data\TaggedCache;
 
 class SimpleCompExamComponent extends CBitrixComponent
 {
@@ -11,6 +13,7 @@ class SimpleCompExamComponent extends CBitrixComponent
         $params['CLASSIFIER_IBLOCK_ID'] = (int)($params['CLASSIFIER_IBLOCK_ID'] ?? 0);
         $params['ELEMENT_PROP_CODE'] = trim((string)($params['ELEMENT_PROP_CODE'] ?? ''));
         $params['DETAIL_URL_TEMPLATE'] = trim((string)($params['DETAIL_URL_TEMPLATE'] ?? ''));
+        $params['SERVICES_IBLOCK_ID'] = (int)($params['SERVICES_IBLOCK_ID'] ?? 0);
         if (!isset($params['CACHE_TIME'])) {
             $params['CACHE_TIME'] = 36000000;
         }
@@ -37,7 +40,16 @@ class SimpleCompExamComponent extends CBitrixComponent
             return;
         }
 
-        if ($this->StartResultCache(false)) {
+        global $USER;
+        $cacheAddon = is_object($USER) ? implode(',', (array)$USER->GetGroups()) : 'GUEST';
+        $taggedCache = Application::getInstance()->getTaggedCache();
+
+        if ($this->StartResultCache(false, $cacheAddon)) {
+            if ($this->arParams['SERVICES_IBLOCK_ID'] > 0) {
+                $taggedCache->startTagCache($this->GetCachePath());
+                $taggedCache->registerTag('iblock_id_'.$this->arParams['SERVICES_IBLOCK_ID']);
+            }
+
             $this->arResult = [
                 'CLASSIFIERS' => [],
             ];
@@ -123,10 +135,13 @@ class SimpleCompExamComponent extends CBitrixComponent
 
             $this->arResult['DETAIL_URL_TEMPLATE'] = $this->arParams['DETAIL_URL_TEMPLATE'];
 
+            if ($this->arParams['SERVICES_IBLOCK_ID'] > 0) {
+                $taggedCache->endTagCache();
+            }
+
             $this->IncludeComponentTemplate();
         }
 
-        $total = (int)($this->arResult['TOTAL_ITEMS'] ?? 0);
         $APPLICATION->SetTitle('Разделов: '.count($this->arResult['CLASSIFIERS']));
     }
 }

@@ -2,7 +2,6 @@
 use Bitrix\Main\Context;
 use Bitrix\Main\Loader;
 
-// Set page props from Metatags iblock based on current URL
 $event = function () {
     if (!Loader::includeModule('iblock')) {
         return;
@@ -34,5 +33,9 @@ $event = function () {
     }
 };
 
-// Run early on every hit
 $event();
+
+
+
+
+

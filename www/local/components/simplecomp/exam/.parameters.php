@@ -22,6 +22,12 @@ $arComponentParameters = array(
             'TYPE' => 'STRING',
             'DEFAULT' => 'FIRMS',
         ),
+        'SERVICES_IBLOCK_ID' => array(
+            'PARENT' => 'BASE',
+            'NAME' => 'ID инфоблока "Услуги" (для сброса кеша)',
+            'TYPE' => 'STRING',
+            'DEFAULT' => '',
+        ),
         'DETAIL_URL_TEMPLATE' => array(
             'PARENT' => 'ADDITIONAL_SETTINGS',
             'NAME' => 'Шаблон ссылки на детальный просмотр',

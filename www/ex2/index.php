@@ -8,3 +8,7 @@ $APPLICATION->SetTitle("Экзамен2");
 	<li><a href="/ex2/feedback/">Форма обратной связи</a></li>
 </ul>
 <?php require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php"); ?>
+
+
+
+

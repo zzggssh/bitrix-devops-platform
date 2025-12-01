@@ -1,3 +1,14 @@
+<?php
+if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
+
+$arTemplateParameters = array(
+    'SET_SPECIALDATE' => array(
+        'NAME' => 'Установить свойство страницы specialdate',
+        'TYPE' => 'CHECKBOX',
+        'DEFAULT' => 'N',
+    ),
+);
+
 <?
 if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED!==true) die();
 

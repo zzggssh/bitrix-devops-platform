@@ -1,5 +1,6 @@
 <?php if(!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED!==true) die(); ?>
 <div class="simplecomp">
+    <div>Timestamp: <?=time();?></div>
 <?php foreach ($arResult['CLASSIFIERS'] as $classifier): ?>
     <div class="classifier">
         <h3><?=htmlspecialcharsbx($classifier['NAME'])?></h3>

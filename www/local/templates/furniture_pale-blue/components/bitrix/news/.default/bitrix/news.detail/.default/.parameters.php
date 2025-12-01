@@ -1,3 +1,19 @@
+<?php
+if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
+
+$arTemplateParameters = array(
+    'CANONICAL_IBLOCK_ID' => array(
+        'NAME' => 'ID информационного блока для rel=canonical',
+        'TYPE' => 'STRING',
+        'DEFAULT' => '',
+    ),
+    'CANONICAL_PROP_CODE' => array(
+        'NAME' => 'Код свойства привязки к новости в ИБ Canonical',
+        'TYPE' => 'STRING',
+        'DEFAULT' => 'NEWS',
+    ),
+);
+
 <?
 if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED!==true) die();
 

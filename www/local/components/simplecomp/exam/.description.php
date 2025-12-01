@@ -9,3 +9,8 @@ $arComponentDescription = array(
         'NAME' => 'Экзамен No2',
     ),
 );
+
+
+
+
+

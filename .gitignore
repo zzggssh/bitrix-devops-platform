@@ -63,12 +63,12 @@ yarn-error.log*
 .htaccess
 .htpasswd
 
-# IDE specific files
+IDE specific files
 .idea/*
 !.idea/vcs.xml
 !.idea/encodings.xml
 
-# OS generated files
+OS generated files
 .DS_Store
 .DS_Store?
 ._*
