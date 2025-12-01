@@ -1,14 +1,24 @@
-# macOS / IDE
+# macOS
 .DS_Store
+.AppleDouble
+.LSOverride
+
+# IDE
 .idea/
 .vscode/
+*.sublime-*
+*.sublime-project
+*.sublime-workspace
 
-# Env
+# Environment
 .env
+!.env.example
+
+# Docker
+.docker/
 
 # Bitrix core and runtime
 www/bitrix/
-www/upload/
 www/bitrix/backup/
 www/bitrix/cache/
 www/bitrix/managed_cache/
@@ -17,19 +27,55 @@ www/bitrix/html_pages/
 www/bitrix/updates/
 www/bitrix/tmp/
 www/bitrix/otp/
+www/bitrix/stack_cache/
+www/bitrix/site_checker_*.log
 
-# Secrets
+# Uploads
+www/upload/
+www/bitrix/backup/
+
+# Logs
+*.log
+logs/
+
+# Local configuration
 www/bitrix/.settings.php
 www/bitrix/php_interface/dbconn.php
 www/local/php_interface/dbconn.php
+www/bitrix/php_interface/init.php
+www/bitrix/php_interface/dbconn.php
 
 # Installers
 www/bitrixsetup.php
 www/bitrixsetup.update
 
-# Logs/temp
-**/*.log
-www/bitrix/site_checker_*.log
-www/upload/tmp/
+# Composer
+/vendor/
+composer.lock
 
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
+# Local development
+.htaccess
+.htpasswd
+
+# IDE specific files
+.idea/*
+!.idea/vcs.xml
+!.idea/encodings.xml
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Local development overrides
+docker-compose.override.yml
